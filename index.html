@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalna II Express - Order Online</title>
+    <style>
+        :root {
+            --primary: #25D366; /* WhatsApp Green */
+            --dark: #128C7E;
+            --bg: #f4f6f8;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: #333;
+        }
+        header {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+        .section-title {
+            font-size: 18px;
+            margin: 15px 5px 10px 5px;
+            color: #555;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .item-card {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .item-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+        }
+        .item-info p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-qty {
+            background-color: #eee;
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-qty:active { background-color: #ddd; }
+        .qty-display { font-weight: bold; min-width: 15px; text-align: center; }
+        
+        /* Checkout Form Styling */
+        .checkout-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .checkout-form h3 { margin-top: 0; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-submit:hover { background-color: #20ba5a; }
+    </style>
+</head>
+<body>
+
+    <header>🛒 Kalna II Express</header>
+
+    <div class="container">
+        <div class="section-title">🍗 Evening Snacks & Meals (5 PM - 8 PM)</div>
+        
+        <div class="item-card" data-id="biryani" data-name="Chicken Biryani (Premium)" data-price="220">
+            <div class="item-info">
+                <h4>Chicken Biryani (Premium)</h4>
+                <p>₹220</p>
+            </div>
+            <div class="quantity-controls">
+                <button class="btn-qty" onclick="changeQty('biryani', -1)">-</button>
+                <span class="qty-display" id="qty-biryani">0</span>
+                <button class="btn-qty" onclick="changeQty('biryani', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="item-card" data-id="sweets" data-name="Kalna Special Rossogolla (1 Kilo)" data-price="250">
+            <div class="item-info">
+                <h4>Kalna Special Rossogolla (1 Kilo)</h4>
+                <p>₹250</p>
+            </div>
+            <div class="quantity-controls">
+                <button class="btn-qty" onclick="changeQty('sweets', -1)">-</button>
+                <span class="qty-display" id="qty-sweets">0</span>
+                <button class="btn-qty" onclick="changeQty('sweets', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="section-title">🌾 Daily Groceries (Morning Shift)</div>
+
+        <div class="item-card" data-id="oil" data-name="Fortune Mustard Oil (1L)" data-price="170">
+            <div class="item-info">
+                <h4>Fortune Mustard Oil (1 Litre)</h4>
+                <p>₹170</p>
+            </div>
+            <div class="quantity-controls">
+                <button class="btn-qty" onclick="changeQty('oil', -1)">-</button>
+                <span class="qty-display" id="qty-oil">0</span>
+                <button class="btn-qty" onclick="changeQty('oil', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="checkout-form">
+            <h3>Delivery Details</h3>
+            <input type="text" id="custName" placeholder="Your Name" required>
+            <input type="tel" id="custPhone" placeholder="WhatsApp Number" required>
+            
+            <select id="custVillage" required>
+                <option value="">Select Your Village</option>
+                <option value="Baidyapur">Baidyapur</option>
+                <option value="Singarkon">Singarkon</option>
+                <option value="Akalpoush">Akalpoush</option>
+                <option value="Badla">Badla</option>
+            </select>
+            
+            <input type="text" id="custLandmark" placeholder="Specific Landmark (e.g., Near High School)">
+
+            <button class="btn-submit" onclick="sendOrder()">Place Order via WhatsApp 🚀</button>
+        </div>
+    </div>
+
+    <script>
+        // Store item prices and tracks quantities
+        const cart = {
+            biryani: { name: "Chicken Biryani (Premium)", price: 220, qty: 0 },
+            sweets: { name: "Kalna Special Rossogolla (1 Kilo)", price: 250, qty: 0 },
+            oil: { name: "Fortune Mustard Oil (1L)", price: 170, qty: 0 }
+        };
+
+        function changeQty(itemId, amount) {
+            let currentQty = cart[itemId].qty;
+            let newQty = currentQty + amount;
+            if (newQty >= 0) {
+                cart[itemId].qty = newQty;
+                document.getElementById(`qty-${itemId}`).innerText = newQty;
+            }
+        }
+
+        function sendOrder() {
+            // Replace with your real business WhatsApp number (with country code, no symbols)
+            const myWhatsAppNumber = "919876543210"; 
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const village = document.getElementById('custVillage').value;
+            const landmark = document.getElementById('custLandmark').value.trim();
+
+            if (!name || !phone || !village) {
+                alert("Please fill in your Name, Phone Number, and select your Village!");
+                return;
+            }
+
+            // Build the itemized list text and calculate total cost
+            let itemsText = "";
+            let grandTotal = 0;
+
+            for (let key in cart) {
+                if (cart[key].qty > 0) {
+                    let cost = cart[key].qty * cart[key].price;
+                    grandTotal += cost;
+                    itemsText += `• ${cart[key].qty} x ${cart[key].name} (₹${cost})\n`;
+                }
+            }
+
+            if (grandTotal === 0) {
+                alert("Your cart is empty! Please add at least one item before ordering.");
+                return;
+            }
+
+            // Generate a simple random Order ID to keep things organized
+            const orderId = Math.floor(1000 + Math.random() * 9000);
+
+            // Format the final WhatsApp text block beautifully
+            let message = `📦 *NEW ORDER RECEIVED! (#${orderId})*\n\n`;
+            message += `👤 *Customer:* ${name}\n`;
+            message += `📱 *Phone:* ${phone}\n`;
+            message += `📍 *Delivery Address:* ${village}\n`;
+            if (landmark) message += `🏠 *Landmark:* ${landmark}\n`;
+            message += `\n🛒 *Items Ordered:*\n${itemsText}\n`;
+            message += `💰 *Total Bill:* ₹${grandTotal}\n`;
+            message += `🚚 *Delivery Charge:* FREE LAUNCH OFFER\n\n`;
+            message += `💵 *Payment Mode:* Cash on Delivery / UPI at Doorstep`;
+
+            // Encode text strings safely for URL routing
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://api.whatsapp.com/send?phone=${myWhatsAppNumber}&text=${encodedMessage}`;
+
+            // Open the user's native WhatsApp chat window instantly
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
